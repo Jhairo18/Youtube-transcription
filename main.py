@@ -12,7 +12,7 @@ if not os.path.exists("pdfs"):
 
 # DESCARGAR AUDIO
 
-def descargar(url, output_folder="mp3"):
+def mp3(url, output_folder="mp3"):
     yt = YouTube(url)
 
     # Filtrar solo audio
@@ -112,9 +112,7 @@ def generar_pdf(text_path):
 #  MAIN
 
 def main(url):
-    mp3_file = descargar(url)
+    mp3_file = mp3(url)
     text_file = transcribir(mp3_file)
     generar_pdf(text_file)
-
-main("https://www.youtube.com/watch?v=kItstWTIpK4")
 

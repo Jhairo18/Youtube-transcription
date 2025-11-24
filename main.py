@@ -9,8 +9,7 @@ import regex as re
 
 if not os.path.exists("pdfs"):
     os.makedirs("pdfs")
-if not os.path.exists("mp3"):
-    os.makedirs("mp3")
+
 
 def descargar(url,output_folder="mp3"):
     yt = YouTube(url)
@@ -22,7 +21,6 @@ def descargar(url,output_folder="mp3"):
     file_path = audio_stream.download(output_path=output_folder)
     base, ext = os.path.splitext(file_path)
     mp3_path = base + '.mp3'
-
     print("Convirtiendo a mp3...")
     # Usa ffmpeg para convertir a mp3
     os.system(f'ffmpeg -i "{file_path}" -vn "{mp3_path}" -loglevel quiet')
